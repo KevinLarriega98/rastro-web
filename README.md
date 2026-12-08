@@ -6,6 +6,13 @@ Web de Rastro, una app de compraventa de segunda mano. Permite ver y filtrar anu
 
 Está hecha con React, TypeScript, Vite, React Router, RTK Query, React Hook Form y Zod.
 
+## En internet
+
+- **Web:** https://rastro-kevin.netlify.app
+- **API:** https://api-rastro-kevin.onrender.com/api/health
+
+La API usa el plan gratuito de Render y se duerme cuando nadie la usa. La primera petición puede tardar un minuto.
+
 ## Puesta en marcha
 
 Necesitas Node.js 22.13 o superior y la API, [api-rastro](https://github.com/KevinLarriega98/api-rastro), en marcha en `http://localhost:3000`.
