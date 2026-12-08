@@ -22,14 +22,7 @@ export function OfferForm({ listingId }: OfferFormProps) {
     }
     setError(null);
     try {
-      // json-server guarda lo que le mandes, así que va la oferta completa
-      await createOffer({
-        listingId,
-        amount: Number(amount),
-        status: "PENDING",
-        createdAt: new Date().toISOString(),
-        buyer: user,
-      }).unwrap();
+      await createOffer({ listingId, buyerId: user.id, amount: Number(amount) }).unwrap();
       setAmount("");
     } catch (e) {
       setError(getErrorMessage(e));

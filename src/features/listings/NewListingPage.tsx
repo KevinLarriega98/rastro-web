@@ -33,15 +33,8 @@ export function NewListingPage() {
   async function onSubmit(data: ListingFormData) {
     setApiError(null);
     try {
-      const created = await createListing({
-        ...data,
-        status: "AVAILABLE",
-        views: 0,
-        publishedAt: new Date().toISOString(),
-        seller: user,
-        attributes: {},
-      }).unwrap();
-      navigate(`/listings/${created.id}`);
+      const created = await createListing({ ...data, sellerId: user.id }).unwrap();
+      navigate(`/listings/${created._id}`);
     } catch (e) {
       setApiError(getErrorMessage(e));
     }

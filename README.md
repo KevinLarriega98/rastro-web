@@ -8,16 +8,15 @@ Está hecha con React, TypeScript, Vite, React Router, RTK Query, React Hook For
 
 ## Puesta en marcha
 
-Necesitas Node.js 22.13 o superior.
+Necesitas Node.js 22.13 o superior y la API, [api-rastro](https://github.com/KevinLarriega98/api-rastro), en marcha en `http://localhost:3000`.
 
 ```bash
 npm install
 cp .env.example .env
-npm run api   # los datos (json-server), en http://localhost:3001
-npm run dev   # la web, en otra terminal, en http://localhost:5173
+npm run dev   # la web, en http://localhost:5173
 ```
 
-json-server modifica `db.json`. Para volver a los datos iniciales, copia `db.initial.json` encima de `db.json`.
+La primera versión de la web usaba json-server en lugar de la API. Está en la etiqueta [`v1-json-server`](https://github.com/KevinLarriega98/rastro-web/tree/v1-json-server).
 
 No hay login: el desplegable "Soy..." simula quién está usando la web.
 

@@ -19,7 +19,7 @@ export function OfferList({ listingId }: OfferListProps) {
       {error && <p className="error">{getErrorMessage(error)}</p>}
       {offers?.length === 0 && <p>Todavía no hay ofertas.</p>}
       {offers?.map((offer) => (
-        <div key={offer.id} className={styles.offer}>
+        <div key={offer._id} className={styles.offer}>
           <span>{offer.buyer.name}</span>
           <strong>{formatPrice(offer.amount)}</strong>
           <StatusBadge status={offer.status} />
