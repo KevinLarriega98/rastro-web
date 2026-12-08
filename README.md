@@ -8,6 +8,7 @@ Necesitas Node.js 22.13 o superior.
 
 ```bash
 npm ci
+cp .env.example .env
 npm run api   # json-server en http://localhost:3001
 npm run dev   # la web, en otra terminal
 ```
