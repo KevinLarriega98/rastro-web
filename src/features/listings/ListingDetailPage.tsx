@@ -6,6 +6,7 @@ import { OfferForm } from "../offers/OfferForm";
 import { OfferList } from "../offers/OfferList";
 import { useCurrentUser } from "../users/CurrentUserContext";
 import styles from "./ListingDetailPage.module.css";
+import { SellerPanel } from "./SellerPanel";
 import { StatusBadge } from "./StatusBadge";
 
 export function ListingDetailPage() {
@@ -25,7 +26,6 @@ export function ListingDetailPage() {
   }
 
   const isSeller = listing.seller.id === user.id;
-  const isAvailable = listing.status === "AVAILABLE";
 
   return (
     <>
@@ -56,8 +56,11 @@ export function ListingDetailPage() {
           </dl>
         </article>
         <aside className={styles.side}>
-          {!isSeller && isAvailable && <OfferForm listingId={listing.id} />}
-          {!isSeller && !isAvailable && (
+          {isSeller ? (
+            <SellerPanel listing={listing} />
+          ) : listing.status === "AVAILABLE" ? (
+            <OfferForm listingId={listing.id} />
+          ) : (
             <p className="loading">Este anuncio ya no admite ofertas.</p>
           )}
           <OfferList listingId={listing.id} />

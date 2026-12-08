@@ -45,6 +45,18 @@ export const api = createApi({
       invalidatesTags: ["Listing"],
     }),
 
+    // PATCH /listings/:id (solo el precio)
+    updatePrice: builder.mutation<Listing, { id: string; price: number }>({
+      query: ({ id, price }) => ({ url: `/listings/${id}`, method: "PATCH", body: { price } }),
+      invalidatesTags: ["Listing"],
+    }),
+
+    // DELETE /listings/:id. No usamos lo que devuelve: void
+    deleteListing: builder.mutation<void, string>({
+      query: (id) => ({ url: `/listings/${id}`, method: "DELETE" }),
+      invalidatesTags: ["Listing"],
+    }),
+
     // POST /offers
     createOffer: builder.mutation<Offer, NewOffer>({
       query: (body) => ({ url: "/offers", method: "POST", body }),
@@ -58,5 +70,7 @@ export const {
   useGetListingQuery,
   useGetOffersQuery,
   useCreateListingMutation,
+  useUpdatePriceMutation,
+  useDeleteListingMutation,
   useCreateOfferMutation,
 } = api;
